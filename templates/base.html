@@ -235,8 +235,6 @@
       form.addEventListener("submit", function (e) {
         if (form.dataset.sent) { e.preventDefault(); return; }
         form.dataset.sent = "1";
-        var btn = form.querySelector("button[type=submit]");
-        if (btn) { btn.disabled = true; }
       });
     });
   </script>
