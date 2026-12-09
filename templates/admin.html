@@ -35,6 +35,19 @@
   </form>
 </div>
 
+{% if totals %}
+<div class="card">
+  <h2 style="margin:0 0 8px;font-size:1.1rem">Итого подтверждено по ученикам</h2>
+  <table class="data">
+    <thead><tr><th>Ученик</th><th>Класс</th><th>Часы</th></tr></thead>
+    <tbody>
+      {% for full_name, class_name_row, total in totals %}
+      <tr><td data-label="Ученик">{{ full_name }}</td><td data-label="Класс">{{ class_name_row }}</td><td data-label="Часы">{{ total }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
 {% if rows %}
 <div class="card">
   <table class="data">

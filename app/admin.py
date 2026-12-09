@@ -2,7 +2,7 @@ from functools import wraps
 
 import bcrypt
 from flask import Blueprint, abort, flash, redirect, render_template, request, session, url_for
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from app import db
 from app.i18n import translate as _
@@ -78,7 +78,18 @@ def index():
     if class_name:
         query = query.where(Student.class_name == class_name)
     rows = db.session.execute(query).all()
-    return render_template("admin.html", rows=rows, class_name=class_name)
+
+    totals_query = (
+        select(Student.full_name, Student.class_name, func.sum(VolunteerEntry.hours).label("total"))
+        .join(VolunteerEntry, VolunteerEntry.student_id == Student.id)
+        .where(VolunteerEntry.status == "approved")
+        .group_by(Student.id, Student.full_name, Student.class_name)
+        .order_by(Student.class_name, Student.full_name)
+    )
+    if class_name:
+        totals_query = totals_query.where(Student.class_name == class_name)
+    totals = db.session.execute(totals_query).all()
+    return render_template("admin.html", rows=rows, totals=totals, class_name=class_name)
 
 
 @bp.route("/entries/<int:entry_id>/decide", methods=["POST"])
