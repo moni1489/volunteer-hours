@@ -36,8 +36,8 @@
 </div>
 
 {% if totals %}
-<div class="card">
-  <h2 style="margin:0 0 8px;font-size:1.1rem">Итого подтверждено по ученикам</h2>
+<details class="card">
+  <summary style="cursor:pointer;font-size:1.1rem;font-weight:600;margin-bottom:8px">Итого подтверждено по ученикам</summary>
   <table class="data">
     <thead><tr><th>Ученик</th><th>Класс</th><th>Часы</th></tr></thead>
     <tbody>
@@ -46,7 +46,7 @@
       {% endfor %}
     </tbody>
   </table>
-</div>
+</details>
 {% endif %}
 {% if rows %}
 <div class="card">
